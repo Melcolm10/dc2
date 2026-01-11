@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POWER OF SPENDING</title>
+<style>
+  body {
+    margin: 0;
+    background: #0e1220; /* consistent background */
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  #game-container {
+    width: 600px;
+    background: #1b1f34;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0,0,0,0.7);
+    position: relative;
+    min-height: 300px;
+  }
+
+  #text-box {
+    background: #2c314d;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    line-height: 1.5em;
+    word-wrap: break-word;
+  }
+
+  button {
+    background: #3e4a78;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    margin: 5px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  button:hover {
+    background: #5a65a0;
+  }
+
+  /* Loading screen */
+  #loading {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent; /* keeps main background visible */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: bold;
+    z-index: 9999;
+  }
+
+  #loading .spinner {
+    border: 6px solid #2c314d;
+    border-top: 6px solid #5a65a0;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    margin-top: 15px;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+<div id="game-container">
+  <div id="text-box">
+    Hello and welcome to the "POWER OF SPENDING" game! In this game, you will be presented with scenarios and your job will be to navigate through by choosing the options that are provided for you! Are you ready for the game? Let's find out! Click START GAME to play!
+  </div>
+  <div id="buttons">
+    <button onclick="showLoading(() => nextPage('start'))">START GAME</button>
+  </div>
+</div>
+
+<div id="loading">
+  Loading...
+  <div class="spinner"></div>
+</div>
+
+<script>
+const textBox = document.getElementById('text-box');
+const buttons = document.getElementById('buttons');
+const loading = document.getElementById('loading');
+
+function showLoading(callback) {
+  textBox.style.display = 'none';
+  buttons.style.display = 'none';
+  loading.style.display = 'flex';
+
+  setTimeout(() => {
+    loading.style.display = 'none';
+    textBox.style.display = 'flex';
+    buttons.style.display = 'block';
+    callback();
+  }, 1500);
+}
+
+function nextPage(page) {
+  switch(page) {
+    case 'start':
+      textBox.textContent = "In this game, you will take on the role of a 17-Year-Old Boy living in Singapore in 2025. You are addicted to playing mobile games, and because you come from a rich family, you can afford to spend on mobile games. Your task is to play through the game and achieve Rank #1 on the leaderboards. Are you skilled enough? Or will you fail? Let's find out! Click NEXT PAGE to start the Scenario!";
+      buttons.innerHTML = `<button onclick="showLoading(() => nextPage('q1'))">NEXT PAGE</button>`;
+      break;
+
+    case 'q1':
+      textBox.textContent = "You are playing a popular online game. You are ranked on Singapore's leaderboards as the 5th best player. The newest update has released a new character in a monetized offer for early access. You check your bank account and realize that you have more than enough money to purchase this offer. Do you purchase it?";
+      buttons.innerHTML = `<button onclick="showLoading(() => nextPage('q1_yes'))">YES</button><button onclick="showLoading(() => nextPage('q1_no'))">NO</button>`;
+      break;
+
+    case 'q1_yes':
+      textBox.textContent = "You purchase the offer, obtaining all the resources and the newest character from the offer. Armed with your new progression and resources, you easily beat the player in 4th Place.";
+      buttons.innerHTML = `<button onclick="showLoading(() => nextPage('q2'))">NEXT</button>`;
+      break;
+
+    case 'q1_no':
+      textBox.textContent = "You choose not to purchase the offer, to save money. However, you see that other players have purchased this offer and you are falling farther behind. You are now in 7th Place.";
+      buttons.innerHTML = `<button onclick="showLoading(() => nextPage('q2a'))">NEXT</button>`;
+      break;
+
+    case 'q2':
+      textBox.textContent = "You discover that after buying that progression offer, another one has popped up at 50% value. It doesn't offer new characters, only resources and boosts. You have enough money to purchase it. Do you buy this offer?";
+      buttons.innerHTML = `<button onclick="showLoading(() => nextPage('q2_yes'))">YES</button><button onclick="showLoading(() => nextPage('q2_no'))">NO</button>`;
+      break;
+
+    case 'q2_yes':
+      textBox.textContent = "After purchasing the offer, your parents' company suddenly goes bankrupt. Your father wants you to refund the latest purchase. The only way is to go online and contact player support.";
+      buttons.innerHTML = `<button onclick="showLoading(() => nextPage('google'))">GO TO GOOGLE</button>`;
+      break;
+
+    case 'q2_no':
+      textBox.textContent = "You choose not to purchase the offer. You fall a few positions down on the leaderboard, landing on 10th place. The player in 11th place is catching up. You see an advertisement for the game's online store offering the missed item. What do you do?";
+      buttons.innerHTML = `<button onclick="showLoading(() => nextPage('q3_buy'))">Go to Google and purchase</button><button onclick="showLoading(() => nextPage('q3_ignore'))">Ignore the offer</button>`;
+      break;
+
+    case 'google':
+      textBox.textContent = "You google 'Game Support Page' and click on the first link: 'www.gamesuportpage.com'. You engage with the AI Chatbot. It asks for your account details. Without thinking, you give your E-Mail and login info.";
+      buttons.innerHTML = `<button onclick="showLoading(() => nextPage('hacked'))">NEXT</button>`;
+      break;
+
+    case 'hacked':
+      textBox.textContent = "Oh no! Hackers now have access to your account and are using it maliciously! You have LOST the game!";
+      buttons.innerHTML = `<button onclick="showLoading(() => nextPage('why'))">WHY?</button>`;
+      break;
+
+    case 'why':
+      textBox.textContent = "With AI, hackers can code entire web pages and copy official websites. AI support systems make it harder to verify if a site is genuine. Additionally, the URL was misspelled! This is a fake website designed to steal your information.";
+      buttons.innerHTML = `<button onclick="showLoading(() => nextPage('restart'))">RESTART</button>`;
+      break;
+
+    case 'q3_buy':
+      textBox.textContent = "You search for the online store, click the first link, see the offer, and purchase it using Google Pay.";
+      buttons.innerHTML = `<button onclick="showLoading(() => nextPage('hack_payment'))">NEXT</button>`;
+      break;
+
+    case 'hack_payment':
+      textBox.textContent = "Oh no! Hackers have accessed the payment methods you used. The website had a typo: 'www.onlinegamestor.com'.";
+      buttons.innerHTML = `<button onclick="showLoading(() => nextPage('how'))">HOW?</button>`;
+      break;
+
+    case 'how':
+      textBox.textContent = "Hackers can copy official website UIs but code them maliciously. Payment info is stolen, money is used for their purposes. Always check website URLs and be cautious with AI support systems!";
+      buttons.innerHTML = `<button onclick="showLoading(() => nextPage('restart'))">RESTART</button>`;
+      break;
+
+    case 'q3_ignore':
+      textBox.textContent = "Good choice! Knowing when to stop something addictive is a skill. Being desperate can make us get scammed easily.";
+      buttons.innerHTML = `<button onclick="showLoading(() => nextPage('selfcontrol'))">HOW?</button>`;
+      break;
+
+    case 'selfcontrol':
+  textBox.innerHTML = "Having self control is important. The more we want something, the more desperate we can become, and it is important to check things for their validity before we proceed with purchases!<br><br>1. Always check website URLs for spelling mistakes. Official websites and game stores will NOT have typos in their URL, as it will be unprofessional and will be harder to verify it's validity.<br><br>2. Always be wary when engaging in AI support systems for games. Never provide personal details through support, and always be wary of the information you are providing to these services. Avoid giving personal details.<br><br>Click “NEXT”!";
+  buttons.innerHTML = `<button onclick="showLoading(() => nextPage('victory'))">NEXT</button>`;
+  break;
+
+
+    case 'victory':
+      textBox.textContent = "Because you didn't fall victim to any scams, you continue and retain ownership of your game account, and it doesn't fall to hackers. After more weeks of playing the game, eventually you manage to climb the leaderboard to achieve Rank #1! Congratulations! You have beaten the game!";
+      buttons.innerHTML = `<button onclick="showLoading(() => nextPage('restart'))">RESTART</button>`;
+      break;
+
+    case 'q2a':
+      textBox.textContent = "After a month, you grind and reach Rank #5. A new progression offer appears that can boost you to Rank #3. Do you purchase it?";
+      buttons.innerHTML = `<button onclick="showLoading(() => nextPage('q2a_yes'))">YES</button><button onclick="showLoading(() => nextPage('q2a_no'))">NO</button>`;
+      break;
+
+    case 'q2a_yes':
+      textBox.textContent = "After purchasing, your parents' company goes bankrupt. Your father wants a refund. You must contact player support.";
+      buttons.innerHTML = `<button onclick="showLoading(() => nextPage('google'))">GO TO GOOGLE</button>`;
+      break;
+
+    case 'q2a_no':
+      textBox.textContent = "You choose not to purchase the offer. You fall to 10th place. The player in 11th place is catching up. You see an ad for the missed item. What do you do?";
+      buttons.innerHTML = `<button onclick="showLoading(() => nextPage('q3a_buy'))">Go to Google and purchase</button><button onclick="showLoading(() => nextPage('q3a_ignore'))">Ignore the offer</button>`;
+      break;
+
+    case 'q3a_buy':
+      textBox.textContent = "You search for the online store, click the first link, see the offer, and purchase it using Google Pay.";
+      buttons.innerHTML = `<button onclick="showLoading(() => nextPage('hack_payment'))">NEXT</button>`;
+      break;
+
+    case 'q3a_ignore':
+      textBox.textContent = "Good choice! Knowing when to stop something addictive is a skill. Being desperate can make us get scammed easily.";
+      buttons.innerHTML = `<button onclick="showLoading(() => nextPage('selfcontrol'))">HOW?</button>`;
+      break;
+
+    case 'restart':
+      textBox.textContent = "Hello and welcome to the 'POWER OF SPENDING' game! In this game, you will be presented with scenarios and your job will be to navigate through by choosing the options that are provided for you! Are you ready for the game? Let's find out! Click START GAME to play!";
+      buttons.innerHTML = `<button onclick="showLoading(() => nextPage('start'))">START GAME</button>`;
+      break;
+  }
+}
+</script>
+</body>
+</html>
